@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Mobility Ecosystem | Wärtsilä &times; The Cozm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --wartsila-blue: #003882;
+            --wartsila-orange: #FF6B00;
+            --wartsila-light: #E8EEF4;
+            --cozm-teal: #40AEBC;
+            --cozm-dark: #1E3932;
+            --neutral-bg: #F4F6F8;
+            --neutral-dark: #1A1F2E;
+            --neutral-gray: #6B7280;
+            --neutral-light-gray: #E5E7EB;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--neutral-bg);
+            color: var(--neutral-dark);
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid var(--neutral-light-gray);
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .brand-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .brand-wave {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--wartsila-blue), var(--wartsila-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-wave-inner {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--white);
+        }
+
+        .brand-name {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--wartsila-blue);
+        }
+
+        .cozm-logo {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .cozm-logo .the { color: var(--cozm-teal); }
+        .cozm-logo .cozm { color: var(--cozm-dark); }
+
+        .collab-badge {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.58rem;
+            font-weight: 700;
+            color: var(--neutral-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Page */
+        .page-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-title h1 {
+            font-size: 1.6rem;
+            font-weight: 300;
+            color: var(--neutral-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .page-title h1 strong {
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--wartsila-blue), var(--cozm-teal));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-title p {
+            font-size: 0.85rem;
+            color: var(--neutral-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== 3-COLUMN LAYOUT ===== */
+        .ecosystem-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr 1fr;
+            gap: 1.5rem;
+            align-items: start;
+        }
+
+        /* Column headers */
+        .col-header {
+            font-size: 0.62rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.5rem 0;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .col-header.sources { color: var(--wartsila-blue); }
+        .col-header.platform { color: var(--cozm-teal); }
+        .col-header.outputs { color: var(--cozm-teal); }
+
+        .column {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        /* ===== SOURCE & OUTPUT CARDS ===== */
+        .node-card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 1rem 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .node-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+        }
+
+        .node-card.source {
+            border: 1px solid var(--wartsila-light);
+            border-left: 4px solid var(--wartsila-blue);
+        }
+
+        .node-card.output {
+            border: 1px solid #D6EDEF;
+            border-right: 4px solid var(--cozm-teal);
+        }
+
+        .node-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .node-icon.source-icon {
+            background: rgba(0, 56, 130, 0.07);
+            color: var(--wartsila-blue);
+        }
+
+        .node-icon.output-icon {
+            background: rgba(64, 174, 188, 0.08);
+            color: var(--cozm-teal);
+        }
+
+        .node-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .node-name {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--neutral-dark);
+        }
+
+        .node-type {
+            font-size: 0.65rem;
+            color: var(--neutral-gray);
+            margin-top: 0.1rem;
+        }
+
+        .flow-tag {
+            position: absolute;
+            top: 8px;
+            font-size: 0.5rem;
+            font-weight: 700;
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .node-card.source .flow-tag {
+            right: 8px;
+            background: rgba(255, 107, 0, 0.1);
+            color: var(--wartsila-orange);
+        }
+
+        .node-card.output .flow-tag {
+            left: 8px;
+            background: rgba(64, 174, 188, 0.1);
+            color: var(--cozm-teal);
+        }
+
+        /* Data flow labels on cards */
+        .flow-items {
+            display: none;
+            padding: 0.6rem 0 0;
+            border-top: 1px solid var(--neutral-light-gray);
+            margin-top: 0.6rem;
+        }
+
+        .node-card:hover .flow-items {
+            display: block;
+        }
+
+        .flow-item {
+            font-size: 0.68rem;
+            color: var(--neutral-gray);
+            padding: 0.15rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .flow-arrow {
+            font-size: 0.6rem;
+            font-weight: 700;
+        }
+
+        .flow-arrow.in { color: var(--wartsila-blue); }
+        .flow-arrow.out { color: var(--cozm-teal); }
+
+        /* ===== CENTRAL PLATFORM ===== */
+        .platform-card {
+            background: linear-gradient(160deg, var(--cozm-dark), #2A4F48);
+            border-radius: 14px;
+            padding: 1.75rem;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(30, 57, 50, 0.25);
+        }
+
+        .platform-card::before {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(64, 174, 188, 0.1);
+            pointer-events: none;
+        }
+
+        .platform-label {
+            font-size: 0.55rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 0.5rem;
+        }
+
+        .platform-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 0.15rem;
+            letter-spacing: -0.5px;
+        }
+
+        .platform-title .unity { color: var(--cozm-teal); }
+
+        .platform-subtitle {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.55);
+            margin-bottom: 1.25rem;
+        }
+
+        .capability-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.6rem;
+        }
+
+        .capability {
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            padding: 0.7rem 0.75rem;
+            transition: background 0.2s;
+            cursor: default;
+        }
+
+        .capability:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .capability-icon {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .capability-name {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 0.1rem;
+        }
+
+        .capability-desc {
+            font-size: 0.6rem;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.5;
+        }
+
+        /* ===== FULL GRID WITH ARROWS ===== */
+        .ecosystem-full {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr 1fr;
+            gap: 2.5rem;
+            align-items: start;
+            position: relative;
+        }
+
+        .animated-flow {
+            stroke-dasharray: 6 4;
+            animation: flowAnim 1.5s linear infinite;
+        }
+
+        @keyframes flowAnim {
+            to { stroke-dashoffset: -20; }
+        }
+
+        /* SVG overlay for arrows */
+        #arrow-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.68rem;
+            color: var(--neutral-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .ecosystem-full {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            #arrow-overlay { display: none; }
+
+            .header { padding: 0.75rem 1rem; }
+            .collab-badge { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Password Gate -->
+    <div id="password-gate" style="display:flex; align-items:center; justify-content:center; min-height:100vh; background:var(--neutral-bg);">
+        <div style="background:white; border-radius:14px; padding:2.5rem; box-shadow:0 8px 30px rgba(0,0,0,0.08); text-align:center; max-width:380px; width:90%;">
+            <div style="margin-bottom:1.25rem;">
+                <span style="font-size:1.1rem; font-weight:700; color:var(--wartsila-blue);">Wärtsilä</span>
+                <span style="font-size:0.75rem; color:var(--neutral-gray); margin:0 0.4rem;">&times;</span>
+                <span style="font-size:1.1rem; font-weight:800;"><span style="color:var(--cozm-teal);">the</span><span style="color:var(--cozm-dark);">Cozm</span></span>
+            </div>
+            <p style="font-size:0.85rem; color:var(--neutral-gray); margin-bottom:1.25rem;">Enter the password to view this document.</p>
+            <input id="pw-input" type="password" placeholder="Password" style="width:100%; padding:0.7rem 1rem; border:1px solid var(--neutral-light-gray); border-radius:8px; font-size:0.9rem; font-family:inherit; outline:none; margin-bottom:0.75rem;" onkeydown="if(event.key==='Enter')checkPw()">
+            <button onclick="checkPw()" style="width:100%; padding:0.7rem; background:var(--wartsila-blue); color:white; border:none; border-radius:8px; font-size:0.85rem; font-weight:600; cursor:pointer; font-family:inherit;">Continue</button>
+            <p id="pw-error" style="color:var(--red, #ef4444); font-size:0.75rem; margin-top:0.6rem; display:none;">Incorrect password. Please try again.</p>
+        </div>
+    </div>
+    <script>
+    function checkPw() {
+        if (document.getElementById('pw-input').value === 'wartsila2026') {
+            sessionStorage.setItem('wartsila-auth', '1');
+            showContent();
+        } else {
+            document.getElementById('pw-error').style.display = 'block';
+        }
+    }
+    function showContent() {
+        document.getElementById('password-gate').style.display = 'none';
+        document.getElementById('main-content').style.display = 'block';
+    }
+    if (sessionStorage.getItem('wartsila-auth') === '1') {
+        document.addEventListener('DOMContentLoaded', showContent);
+    }
+    </script>
+
+    <div id="main-content" style="display:none;">
+
+    <div class="header">
+        <div class="brand-left">
+            <div class="brand-wave"><div class="brand-wave-inner"></div></div>
+            <div class="brand-name">Wärtsilä</div>
+        </div>
+        <div class="collab-badge">Global Mobility Ecosystem</div>
+        <div class="brand-right">
+            <div class="cozm-logo"><span class="the">the</span><span class="cozm">Cozm</span></div>
+        </div>
+    </div>
+
+    <div class="page-container">
+
+        <div class="page-title">
+            <h1>The <strong>Global Mobility Ecosystem</strong></h1>
+            <p>Cozm Unity sits at the heart of Wärtsilä's mobility operations, orchestrating data flows between source systems, vendors, and stakeholders.</p>
+        </div>
+
+        <div class="ecosystem-full" id="ecosystem">
+
+            <!-- SVG overlay for dynamic arrows -->
+            <svg id="arrow-overlay"></svg>
+
+            <!-- LEFT: Data Sources -->
+            <div class="column" id="col-sources">
+                <div class="col-header sources">Data Sources</div>
+
+                <div class="node-card source" data-source="concur">
+                    <div class="node-icon source-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4z"/></svg>
+                    </div>
+                    <div class="node-text">
+                        <div class="node-name">Concur</div>
+                        <div class="node-type">Travel &amp; Expense</div>
+                        <div class="flow-items">
+                            <div class="flow-item"><span class="flow-arrow in">&rarr;</span> Travel bookings &amp; itineraries</div>
+                            <div class="flow-item"><span class="flow-arrow in">&rarr;</span> Expense claims &amp; receipts</div>
+                        </div>
+                    </div>
+                    <div class="flow-tag">Inbound</div>
+                </div>
+
+                <div class="node-card source" data-source="salesforce">
+                    <div class="node-icon source-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="node-text">
+                        <div class="node-name">Salesforce</div>
+                        <div class="node-type">CRM &amp; Projects</div>
+                        <div class="flow-items">
+                            <div class="flow-item"><span class="flow-arrow in">&rarr;</span> Client &amp; project records</div>
+                            <div class="flow-item"><span class="flow-arrow in">&rarr;</span> Opportunity data</div>
+                        </div>
+                    </div>
+                    <div class="flow-tag">Inbound</div>
+                </div>
+
+                <div class="node-card source" data-source="successfactors">
+                    <div class="node-icon source-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <div class="node-text">
+                        <div class="node-name">SuccessFactors</div>
+                        <div class="node-type">HR &amp; Employee Data</div>
+                        <div class="flow-items">
+                            <div class="flow-item"><span class="flow-arrow in">&rarr;</span> Employee master data &amp; org</div>
+                            <div class="flow-item"><span class="flow-arrow in">&rarr;</span> Job profiles &amp; payroll</div>
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Assignment records &amp; flags</div>
+                        </div>
+                    </div>
+                    <div class="flow-tag">Bidirectional</div>
+                </div>
+            </div>
+
+            <!-- CENTER: Unity Platform -->
+            <div class="column" id="col-platform">
+                <div class="col-header platform">Platform</div>
+
+                <div class="platform-card" id="platform-card">
+                    <div class="platform-label">Cozm Unity</div>
+                    <div class="platform-title">Assignment <span class="unity">Management</span></div>
+                    <div class="platform-subtitle">The brain of Wärtsilä's global mobility ecosystem</div>
+
+                    <div class="capability-grid">
+                        <div class="capability">
+                            <div class="capability-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#40AEBC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                            </div>
+                            <div class="capability-name">Workflow Engine</div>
+                            <div class="capability-desc">Orchestrates assignment lifecycle from initiation to completion</div>
+                        </div>
+                        <div class="capability">
+                            <div class="capability-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#40AEBC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div class="capability-name">Travel Compliance</div>
+                            <div class="capability-desc">Real-time assessment of immigration, tax &amp; social security</div>
+                        </div>
+                        <div class="capability">
+                            <div class="capability-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#40AEBC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                            </div>
+                            <div class="capability-name">Cost Estimates</div>
+                            <div class="capability-desc">Assignment cost projections, budgets &amp; actuals tracking</div>
+                        </div>
+                        <div class="capability">
+                            <div class="capability-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#40AEBC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                            </div>
+                            <div class="capability-name">Vendor Management</div>
+                            <div class="capability-desc">Instruct &amp; track immigration, tax &amp; relocation vendors</div>
+                        </div>
+                        <div class="capability">
+                            <div class="capability-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#40AEBC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                            </div>
+                            <div class="capability-name">Project Compliance</div>
+                            <div class="capability-desc">Posted worker, permits &amp; regulatory filing automation</div>
+                        </div>
+                        <div class="capability">
+                            <div class="capability-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#40AEBC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                            </div>
+                            <div class="capability-name">Analytics &amp; Reporting</div>
+                            <div class="capability-desc">Real-time dashboards, MI &amp; executive reporting</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Outputs -->
+            <div class="column" id="col-outputs">
+                <div class="col-header outputs">Stakeholders &amp; Outputs</div>
+
+                <div class="node-card output" data-output="business">
+                    <div class="node-icon output-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+                    </div>
+                    <div class="node-text">
+                        <div class="node-name">The Business</div>
+                        <div class="node-type">Dashboards &amp; Analytics</div>
+                        <div class="flow-items">
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Cost projections &amp; budgets</div>
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Compliance risk dashboards</div>
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Assignment analytics &amp; MI</div>
+                        </div>
+                    </div>
+                    <div class="flow-tag">Outbound</div>
+                </div>
+
+                <div class="node-card output" data-output="hr">
+                    <div class="node-icon output-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <div class="node-text">
+                        <div class="node-name">HR Team</div>
+                        <div class="node-type">Workflows &amp; Alerts</div>
+                        <div class="flow-items">
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Workflow notifications</div>
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Compliance alerts &amp; exceptions</div>
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Vendor status updates</div>
+                        </div>
+                    </div>
+                    <div class="flow-tag">Outbound</div>
+                </div>
+
+                <div class="node-card output" data-output="employee">
+                    <div class="node-icon output-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                    </div>
+                    <div class="node-text">
+                        <div class="node-name">Employee</div>
+                        <div class="node-type">Self-Service Portal</div>
+                        <div class="flow-items">
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Assignment details &amp; timelines</div>
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Action items &amp; checklists</div>
+                            <div class="flow-item"><span class="flow-arrow in">&rarr;</span> Document uploads &amp; data</div>
+                        </div>
+                    </div>
+                    <div class="flow-tag">Bidirectional</div>
+                </div>
+
+                <div class="node-card output" data-output="vendors">
+                    <div class="node-icon output-icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                    </div>
+                    <div class="node-text">
+                        <div class="node-name">Vendors</div>
+                        <div class="node-type">Immigration, Tax, Relocation</div>
+                        <div class="flow-items">
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Case instructions &amp; SLAs</div>
+                            <div class="flow-item"><span class="flow-arrow out">&larr;</span> Deadlines &amp; milestones</div>
+                            <div class="flow-item"><span class="flow-arrow in">&rarr;</span> Status updates &amp; invoices</div>
+                        </div>
+                    </div>
+                    <div class="flow-tag">Bidirectional</div>
+                </div>
+            </div>
+
+        </div>
+
+        <script>
+        function drawArrows() {
+            const container = document.getElementById('ecosystem');
+            const svg = document.getElementById('arrow-overlay');
+            const rect = container.getBoundingClientRect();
+
+            svg.setAttribute('width', rect.width);
+            svg.setAttribute('height', rect.height);
+            svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+            svg.innerHTML = '';
+
+            // Define arrowhead markers
+            const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+
+            const markerBlue = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+            markerBlue.setAttribute('id', 'arrowBlue');
+            markerBlue.setAttribute('markerWidth', '8');
+            markerBlue.setAttribute('markerHeight', '6');
+            markerBlue.setAttribute('refX', '8');
+            markerBlue.setAttribute('refY', '3');
+            markerBlue.setAttribute('orient', 'auto');
+            const pathBlue = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            pathBlue.setAttribute('d', 'M0,0 L8,3 L0,6');
+            pathBlue.setAttribute('fill', '#003882');
+            pathBlue.setAttribute('opacity', '0.5');
+            markerBlue.appendChild(pathBlue);
+            defs.appendChild(markerBlue);
+
+            const markerTeal = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+            markerTeal.setAttribute('id', 'arrowTeal');
+            markerTeal.setAttribute('markerWidth', '8');
+            markerTeal.setAttribute('markerHeight', '6');
+            markerTeal.setAttribute('refX', '8');
+            markerTeal.setAttribute('refY', '3');
+            markerTeal.setAttribute('orient', 'auto');
+            const pathTeal = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            pathTeal.setAttribute('d', 'M0,0 L8,3 L0,6');
+            pathTeal.setAttribute('fill', '#40AEBC');
+            pathTeal.setAttribute('opacity', '0.5');
+            markerTeal.appendChild(pathTeal);
+            defs.appendChild(markerTeal);
+
+            svg.appendChild(defs);
+
+            const platform = document.getElementById('platform-card');
+            const pRect = platform.getBoundingClientRect();
+            const pLeft = pRect.left - rect.left;
+            const pRight = pRect.right - rect.left;
+            const pMidY = pRect.top - rect.top + pRect.height / 2;
+
+            // Draw lines from each source card to the platform left edge
+            const sources = container.querySelectorAll('.node-card.source');
+            sources.forEach(card => {
+                const cRect = card.getBoundingClientRect();
+                const x1 = cRect.right - rect.left;
+                const y1 = cRect.top - rect.top + cRect.height / 2;
+                const x2 = pLeft;
+                const y2 = pMidY;
+
+                // Curved path from source to platform
+                const midX = x1 + (x2 - x1) / 2;
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', `M${x1},${y1} C${midX},${y1} ${midX},${y2} ${x2},${y2}`);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#003882');
+                path.setAttribute('stroke-width', '2');
+                path.setAttribute('opacity', '0.25');
+                path.setAttribute('marker-end', 'url(#arrowBlue)');
+                path.classList.add('animated-flow');
+                svg.appendChild(path);
+            });
+
+            // Draw lines from platform right edge to each output card
+            const outputs = container.querySelectorAll('.node-card.output');
+            outputs.forEach(card => {
+                const cRect = card.getBoundingClientRect();
+                const x1 = pRight;
+                const y1 = pMidY;
+                const x2 = cRect.left - rect.left;
+                const y2 = cRect.top - rect.top + cRect.height / 2;
+
+                const midX = x1 + (x2 - x1) / 2;
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', `M${x1},${y1} C${midX},${y1} ${midX},${y2} ${x2},${y2}`);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#40AEBC');
+                path.setAttribute('stroke-width', '2');
+                path.setAttribute('opacity', '0.25');
+                path.setAttribute('marker-end', 'url(#arrowTeal)');
+                path.classList.add('animated-flow');
+                svg.appendChild(path);
+            });
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(drawArrows, 100);
+        });
+        window.addEventListener('resize', drawArrows);
+        </script>
+
+    </div>
+
+    <div class="footer">
+        Global Mobility Ecosystem &middot; Wärtsilä &times; The Cozm &middot; Confidential &middot; &copy; 2026
+    </div>
+
+    </div><!-- end main-content -->
+
+</body>
+</html>
